@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<!-- build 1db1c42 2026-12-23T14:07Z -->
+<!-- build 43ff7bb 2026-12-23T14:13Z -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -383,7 +383,8 @@
   // shows the hover look). That is also what keeps it from reading "generated".
   // ---- design system of the widget (one set of decisions, applied everywhere)
   //  surfaces  white sheet · tone wells #F5F6FA for what the assistant says ·
-  //            ONE tint teal-50 #F2F6F6 for what the shopper says and for hover fills · hairline
+  //            shopper bubble teal-100 #E6EEEE, assistant bubble paper, real curved tails (as
+  //            the Juna chat); teal-50 #F2F6F6 for hover fills · hairline
   //            rgba(26,23,27,.1) · depth only on the sheet itself (kit modal shadow)
   //  accent    teal #015253 only where something can be done: send, hover, links
   //  type      14/1.5 body · 15/700 titles · 20/700 welcome · 12 meta; ink #1A171B,
@@ -448,10 +449,14 @@
   @supports not selector(::-webkit-scrollbar){ .body{ scrollbar-width:thin; scrollbar-color:rgba(26,23,27,.18) transparent; } }\
   .row{ display:flex; } .row.u{ justify-content:flex-end; } .row.a{ justify-content:flex-start; }\
   .row.a > div{ width:100%; min-width:0; } .row.u > div{ max-width:80%; min-width:0; }\
-  .bub{ padding:10px 14px; border-radius:12px; font-size:14px; line-height:1.5; white-space:pre-wrap; overflow-wrap:break-word; }\
-  .u .bub{ background:#F2F6F6; color:#1A171B; border-bottom-right-radius:4px; }\
-  .a .bub{ width:fit-content; max-width:100%; background:#F5F6FA; color:#2E2E36; border-bottom-left-radius:4px; }\
-  .typing{ align-self:flex-start; display:inline-flex; align-items:center; gap:4px; padding:16px 14px; background:#F5F6FA; border-radius:12px; border-bottom-left-radius:4px; }\
+  .bub{ position:relative; font-size:15px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }\
+  .u .bub{ padding:10px 16px; border-radius:16px 16px 4px 16px; background:#E6EEEE; color:#1A171B; }\
+  .a .bub{ width:fit-content; max-width:min(88%, 62ch); padding:12px 16px; border-radius:16px 16px 16px 4px; background:#F5F6FA; color:#1A171B; line-height:1.55; }\
+  .bub::before, .typing::before{ content:''; position:absolute; bottom:0; width:20px; height:18px; background:inherit; }\
+  .bub::after, .typing::after{ content:''; position:absolute; bottom:0; width:10px; height:18px; background:#fff; }\
+  .u .bub::before{ right:-7px; border-bottom-left-radius:16px 14px; } .u .bub::after{ right:-10px; border-bottom-left-radius:10px; }\
+  .a .bub::before, .typing::before{ left:-7px; border-bottom-right-radius:16px 14px; } .a .bub::after, .typing::after{ left:-10px; border-bottom-right-radius:10px; }\
+  .typing{ position:relative; align-self:flex-start; display:inline-flex; align-items:center; gap:5px; padding:15px 18px; background:#F5F6FA; border-radius:16px 16px 16px 4px; }\
   .typing i{ width:6px; height:6px; border-radius:50%; background:#6A6A6A; display:block; opacity:.3; animation:pctype 1.2s infinite ease-in-out; }\
   .typing i:nth-child(2){ animation-delay:.15s; } .typing i:nth-child(3){ animation-delay:.3s; }\
   @keyframes pctype{ 0%,60%,100%{ transform:translateY(0); opacity:.45; } 30%{ transform:translateY(-4px); opacity:1; } }\
