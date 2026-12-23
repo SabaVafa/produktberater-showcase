@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
-<!-- build 5f30ff5 2026-12-23T14:00Z -->
+<!-- build 5f30ff5-dirty 2026-12-23T14:05Z -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -383,7 +383,7 @@
   // shows the hover look). That is also what keeps it from reading "generated".
   // ---- design system of the widget (one set of decisions, applied everywhere)
   //  surfaces  white sheet · tone wells #F5F6FA for what the assistant says ·
-  //            ONE tint #E3F2F0 for what the shopper says · hairline
+  //            ONE tint teal-50 #F2F6F6 for what the shopper says and for hover fills · hairline
   //            rgba(26,23,27,.1) · depth only on the sheet itself (kit modal shadow)
   //  accent    teal #015253 only where something can be done: send, hover, links
   //  type      14/1.5 body · 15/700 titles · 20/700 welcome · 12 meta; ink #1A171B,
@@ -449,7 +449,7 @@
   .row{ display:flex; } .row.u{ justify-content:flex-end; } .row.a{ justify-content:flex-start; }\
   .row.a > div{ width:100%; min-width:0; } .row.u > div{ max-width:80%; min-width:0; }\
   .bub{ padding:10px 14px; border-radius:12px; font-size:14px; line-height:1.5; white-space:pre-wrap; overflow-wrap:break-word; }\
-  .u .bub{ background:#E3F2F0; color:#1A171B; border-bottom-right-radius:4px; }\
+  .u .bub{ background:#F2F6F6; color:#1A171B; border-bottom-right-radius:4px; }\
   .a .bub{ width:fit-content; max-width:100%; background:#F5F6FA; color:#2E2E36; border-bottom-left-radius:4px; }\
   .typing{ align-self:flex-start; display:inline-flex; align-items:center; gap:4px; padding:16px 14px; background:#F5F6FA; border-radius:12px; border-bottom-left-radius:4px; }\
   .typing i{ width:6px; height:6px; border-radius:50%; background:#6A6A6A; display:block; opacity:.3; animation:pctype 1.2s infinite ease-in-out; }\
@@ -501,13 +501,13 @@
   .starter .ic svg{ width:20px; height:20px; display:block; margin:0; color:#015253; transform:none; }\
   .starter > svg{ width:16px; height:16px; flex:none; margin-left:auto; color:#BFBFC2; transition:color .15s ease, transform .18s cubic-bezier(.2,.8,.2,1); }\
   .starter:hover, .starter:focus-visible{ background:#fff; border-color:#9FC9C5; color:#1A171B; outline:none; }\
-  .starter:hover .ic, .starter:focus-visible .ic{ background:#E3F2F0; }\
+  .starter:hover .ic, .starter:focus-visible .ic{ background:#F2F6F6; }\
   .starter:hover > svg, .starter:focus-visible > svg{ color:#015253; transform:translateX(2px); }\
   .starter:active{ background:#F2F6F6; color:#015253; }\
   .foot{ border-top:1px solid rgba(26,23,27,.08); background:#F5F6FA; flex:none; }\
   .chips{ display:flex; flex-wrap:wrap; gap:8px; padding:12px 20px 0; }\
   .chip{ font-size:13px; line-height:1.4; padding:7px 12px; background:#fff; border:1px solid rgba(26,23,27,.14); border-radius:624.94rem; cursor:pointer; color:#2E2E36; font-weight:500; text-align:left; transition:border-color .15s ease, color .15s ease, background .15s ease; }\
-  .chip:hover, .chip:focus-visible{ border-color:#015253; color:#015253; background:#E3F2F0; outline:none; }\
+  .chip:hover, .chip:focus-visible{ border-color:#015253; color:#015253; background:#F2F6F6; outline:none; }\
   .chip:active{ background:#015253; border-color:#015253; color:#fff; }\
   .inp{ padding:12px 20px 0; }\
   .inp .field{ position:relative; }\
