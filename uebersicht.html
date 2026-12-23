@@ -238,7 +238,7 @@
     greetingText: "Ich helfe Ihnen, das passende Produkt zu finden.",
     greetingLead: "Ich helfe Ihnen, das passende Produkt zu finden – stellen Sie eine Frage oder wählen Sie eine aus.",
     greetingTopics: "Ich helfe Ihnen, das passende Produkt zu finden – womit möchten Sie beginnen?",
-    greetingCat: "Sie stöbern in ",
+    greetingCat: "Ich helfe Ihnen bei ",
     greetingCatTail: " – wonach suchen Sie?",
     greetingCatLead: " – fragen Sie zum Beispiel:",
     thinking: "Einen Moment …",
@@ -546,8 +546,6 @@
   function icon(d) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
   }
-  // Launcher: a solid white speech bubble with a teal question mark — enough
-  // weight to read at 56 px from across the page (user's pick, 2026-12-22).
   // Launcher mark: speech bubble + question mark, one 1.5 line on the 24 grid
   // (the weight every other icon here uses), soft 3-unit corners, tail off
   // the left base; the "?" keeps ~1.4 units of air to every bubble wall.
@@ -573,13 +571,17 @@
   var FAMILY_KEYS = [
     ["klingel", "bell"], ["briefkast", "mailbox"], ["postkast", "mailbox"], ["paketbox", "parcel"],
     ["paketkast", "parcel"], ["sprechanlage", "intercom"], ["gegensprech", "intercom"],
+    ["innenstation", "intercom"], ["turstation", "intercom"], ["2-draht", "intercom"], ["ip-anlage", "intercom"], ["anlage", "intercom"],
     ["hausnummer", "house"], ["leucht", "lamp"], ["lampe", "lamp"], ["strahler", "lamp"],
     ["kamera", "camera"], ["sicherheit", "camera"]
   ];
+  // Same mark as the launcher, but in the row's own colour (the launcher's
+  // ICON_CHAT is hard-coded white for the teal disc).
+  var ICON_ASK = icon('<path d="M3.5 6.5a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v7.5a3 3 0 0 1-3 3H10l-4 3.3V17h.5a3 3 0 0 1-3-3z"/><path d="M10 8.5a2 2 0 1 1 2.86 1.8c-.65.35-.86.75-.86 1.4"/><circle cx="12" cy="14" r=".85" fill="currentColor" stroke="none"/>');
   function familyIcon(text) {
     var t = String(text || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
     for (var i = 0; i < FAMILY_KEYS.length; i++) if (t.indexOf(FAMILY_KEYS[i][0]) !== -1) return FAMILY_ICONS[FAMILY_KEYS[i][1]];
-    return ICON_CHAT;
+    return ICON_ASK;
   }
 
   // Feedback thumbs (lucide-style outline). Colour comes from CSS (the action
