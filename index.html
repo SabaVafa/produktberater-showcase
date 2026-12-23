@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Produktberater Showcase</title>
+<style>
+  :root{ --teal:#015253; --ink:#1A1A1F; --ink-2:#54545C; --muted:#6A6A6A; --paper:#F5F6FA; --hair:#E6E6E8; --tint:#E3F2F0; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; line-height:1.5; padding:0 16px; }
+  main{ max-width:720px; margin:0 auto; padding-block:56px 160px; }
+  h1{ font-size:28px; line-height:1.2; margin:0 0 8px; font-weight:700; }
+  .lead{ font-size:17px; color:var(--ink-2); margin:0 0 28px; max-width:60ch; }
+  .note{ display:flex; gap:12px; align-items:flex-start; background:var(--paper); border-radius:12px; padding:14px 16px; margin:0 0 36px; font-size:14px; color:var(--ink-2); }
+  .note svg{ flex:0 0 auto; width:20px; height:20px; color:var(--teal); margin-top:2px; }
+  h2{ font-size:18px; margin:36px 0 12px; font-weight:700; }
+  ol.try{ margin:0; padding-left:0; list-style:none; counter-reset:s; }
+  ol.try li{ position:relative; padding:10px 0 10px 44px; border-top:1px solid var(--hair); font-size:15px; counter-increment:s; }
+  ol.try li:last-child{ border-bottom:1px solid var(--hair); }
+  ol.try li::before{ content:counter(s); position:absolute; left:0; top:9px; width:28px; height:28px; border-radius:50%; background:var(--tint); color:var(--teal); font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  ol.try b{ font-weight:600; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:12px 28px; margin:0; padding:0; list-style:none; }
+  .grid li{ font-size:15px; padding:0 0 0 18px; position:relative; }
+  .grid li::before{ content:""; position:absolute; left:0; top:11px; width:6px; height:6px; border-radius:50%; background:var(--teal); }
+  .grid b{ font-weight:600; }
+  .fine{ font-size:13px; color:var(--muted); margin-top:28px; }
+  kbd{ font:inherit; background:var(--paper); border:1px solid var(--hair); border-radius:6px; padding:1px 6px; }
+  @media (max-width:600px){ main{ padding-block:36px 120px; } h1{ font-size:24px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Produktberater – Showcase</h1>
+  <p class="lead">Der Metzler Produktberater, so wie er im Shop läuft: Oberfläche, Bewegung und Funktionen sind echt – die Antworten in dieser Datei sind vorbereitet und zeigen echte Produkte aus dem Sortiment.</p>
+  <div class="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+    <div>Eine einzelne Datei, kein Server, keine KI-Anfragen. Im Shop antwortet dahinter ein Sprachmodell, das nur aus dem indexierten Katalog auswählt. Produktbilder werden vom Shop geladen – dafür braucht es eine Internetverbindung.</div>
+  </div>
+
+  <h2>So probieren Sie es aus</h2>
+  <ol class="try">
+    <li><b>Unten rechts öffnen.</b> Der Berater startet mit einem Gruß und vier Einstiegsfragen – keine leere Eingabe.</li>
+    <li><b>Eine Frage antippen</b>, z. B. die Türklingeln mit LED. Es erscheint eine kurze Einordnung und bis zu drei Produktkarten.</li>
+    <li><b>Mit den Pills verfeinern:</b> <kbd>In Weiß</kbd>, <kbd>Unter 70 €</kbd>, <kbd>Mit Funk</kbd>. Farben sind Verfügbarkeit, kein Umsortieren – gezeigte Produkte bleiben, wenn es sie in der Farbe gibt.</li>
+    <li><b>Frei tippen:</b> „Briefkasten mit Zeitungsfach“, „Paketbox“, „Sprechanlage mit Kamera“ – deutsch oder englisch.</li>
+    <li><b>Bewerten</b> mit Daumen hoch/runter unter einer Antwort, dann <b>Neuer Chat</b> oben rechts.</li>
+  </ol>
+
+  <h2>Was der Berater kann</h2>
+  <ul class="grid">
+    <li><b>Versteht Bedarf statt Stichworte.</b> „Ich will sehen, wer klingelt“ führt zu Video-Sprechanlagen; Englisch rein, Deutsch (Sie) raus.</li>
+    <li><b>Empfiehlt nur echte Produkte.</b> Jede Karte ist ein Katalogartikel mit Bild, Preis inkl. MwSt., Bewertung und Link – nichts wird erfunden.</li>
+    <li><b>Filtert wie ein Shop.</b> Kategorie und Preis sind harte Filter; Farbe, „ohne Gravur“, Produktfamilie und die Standardansicht werden im Code durchgesetzt.</li>
+    <li><b>Sagt, was nicht geht.</b> Gibt es etwas nicht in Weiß, steht das in der Antwort statt eines stillen Ersatzes.</li>
+    <li><b>Verfeinern per Pill.</b> Farbpalette der Familie, Preisgrenze, Merkmale – nie eine Rückfrage, die der Kunde eintippen muss.</li>
+    <li><b>Bleibt im Gespräch.</b> „Der zweite in Schwarz“ meint die Karte, die der Kunde gesehen hat; Mehrfachrunden mit Gedächtnis.</li>
+    <li><b>Startet auf der Produktseite passend.</b> Geöffnet auf einem Artikel beginnt er mit genau diesem Produkt und zwei Verwandten – ohne Tippen.</li>
+    <li><b>Bestseller zuerst.</b> Bei gleicher Relevanz führen die meistverkauften Produkte; die Reihenfolge ändert sich nicht durch die Bildfarbe.</li>
+    <li><b>Feedback je Antwort.</b> Daumen hoch/runter landen in der Auswertung; „War das hilfreich?“ wird zum Dank.</li>
+    <li><b>Fällt sanft.</b> Ist das Modell gerade nicht erreichbar, zeigt er trotzdem die gefundenen Karten mit neutralem Hinweis.</li>
+    <li><b>Lässt sich nicht umbiegen.</b> Versuche, die Regeln auszulesen oder zu übersteuern, werden höflich abgelehnt – vor jedem Modellaufruf.</li>
+    <li><b>Ein Skript-Tag.</b> Shadow DOM, keine Stilkonflikte mit dem Template, keine Cookies, Datenschutzlink, auf dem Handy als Vollbild.</li>
+  </ul>
+
+  <p class="fine">Design: Metzler Design System (Teal #015253, Helvetica Neue, Radien 8/12, eine Bewegungssprache: schnell anlaufend, weich landend). Reduzierte Bewegung wird respektiert.</p>
+</main>
+
+<script>
+/* ---- Mock backend: answers the widget's requests with prepared data ---- */
+(function () {
+  var API = "https://produktberater.showcase";
+  window.ProductChatConfig = { api: API, privacyUrl: "https://metzlergmbh.de/datenschutz" };
+  var DATA = {"families": {"klingel": [{"product_id": "6678", "name": "Metzler Türklingel Anthrazit Gravur LED-Taster | Alan Slim", "price": 69.99, "image": "https://edelstahl-tuerklingel.de/media/image/product/6678/sm/metzler-tuerklingel-anthrazit-gravur-led-taster-alan-slim.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-tuerklingel-anthrazit-gravur-led-taster-alan-slim", "rating": null, "review_count": null, "has_variants": false, "colours": ["Anthrazit"]}, {"product_id": "26495", "name": "Metzler Türklingel Edelstahl Weiß Lasergravur + LED-Taster | Sena", "price": 39.99, "image": "https://edelstahl-tuerklingel.de/media/image/product/26495/sm/metzler-tuerklingel-edelstahl-weiss-lasergravur-led-taster-sena.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-tuerklingel-edelstahl-weiss-lasergravur-led-taster-sena", "rating": null, "review_count": null, "has_variants": true, "colours": ["Edelstahl", "Weiß"]}, {"product_id": "9802", "name": "Metzler Türklingel Edelstahl Anthrazit mit 3D-Gravur + LED-Taster | Sena XL", "price": 79.99, "image": "https://edelstahl-tuerklingel.de/media/image/product/9802/sm/metzler-tuerklingel-edelstahl-anthrazit-mit-3d-gravur-led-taster-sena-xl.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-tuerklingel-edelstahl-anthrazit-mit-3d-gravur-led-taster-sena-xl", "rating": null, "review_count": null, "has_variants": true, "colours": ["Edelstahl", "Anthrazit"]}], "briefkasten": [{"product_id": "44100", "name": "Metzler Standbriefkasten mit Zeitungsfach aus hochwertigem Stahl | Alves 3", "price": 199.0, "image": "https://edelstahl-tuerklingel.de/media/image/product/44100/sm/metzler-standbriefkasten-mit-zeitungsfach-aus-hochwertigem-stahl-alves-3.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-standbriefkasten-mit-zeitungsfach-aus-hochwertigem-stahl-alves-3", "rating": 5.0, "review_count": 8, "has_variants": true, "colours": ["Grau", "Eisenglimmer", "Anthrazit"]}, {"product_id": "37027", "name": "Metzler Briefkasten mit Zeitungsfach | RAL7016 Anthrazitgrau | BK212-RE-ZF", "price": 99.99, "image": "https://edelstahl-tuerklingel.de/media/image/product/37027/sm/metzler-briefkasten-mit-zeitungsfach-ral7016-anthrazitgrau-bk212-re-zf.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-briefkasten-mit-zeitungsfach-ral7016-anthrazitgrau-bk212-re-zf", "rating": 5.0, "review_count": 13, "has_variants": false, "colours": ["Anthrazit"]}, {"product_id": "29221", "name": "Metzler Standbriefkasten Anthrazit Gravur + Zeitungsfach optional | 01", "price": 289.0, "image": "https://edelstahl-tuerklingel.de/media/image/product/29221/sm/metzler-standbriefkasten-anthrazit-gravur-zeitungsfach-optional-01.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-standbriefkasten-anthrazit-gravur-zeitungsfach-optional-01", "rating": null, "review_count": null, "has_variants": false, "colours": ["Anthrazit"]}], "sprechanlage": [{"product_id": "31101", "name": "Metzler VDM10 2.0 Video-Türsprechanlage | 1 Klingeltaster | Colson", "price": 699.0, "image": "https://edelstahl-tuerklingel.de/media/image/product/31101/sm/metzler-vdm10-20-video-tuersprechanlage-1-klingeltaster-colson.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-vdm10-20-video-tuersprechanlage-1-klingeltaster-colson", "rating": 4.5, "review_count": 64, "has_variants": true, "colours": ["Schwarz", "Edelstahl", "Grau", "Eisenglimmer", "Anthrazit", "Weiß", "Wunschfarbe"]}, {"product_id": "44226", "name": "Metzler XDM10 Video-Türsprechanlage mit austauschbarem Namensschild | Komplettset | 2-Draht-BUS | 1 Klingeltaster | Maxior", "price": 1339.0, "image": "https://edelstahl-tuerklingel.de/media/image/product/44226/sm/metzler-xdm10-video-tuersprechanlage-mit-austauschbarem-namensschild-komplettset-2-draht-bus-1-klingeltaster-maxior.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-xdm10-video-tuersprechanlage-mit-austauschbarem-namensschild-komplettset-2-draht-bus-1-klingeltaster-maxior", "rating": null, "review_count": null, "has_variants": false, "colours": []}, {"product_id": "44741", "name": "Metzler XDM10 PRO Video-Türsprechanlage mit austauschbarem Namensschild | 2-Draht-BUS | 1 Klingeltaster | Maxior", "price": 1299.0, "image": "https://edelstahl-tuerklingel.de/media/image/product/44741/sm/metzler-xdm10-pro-video-tuersprechanlage-mit-austauschbarem-namensschild-2-draht-bus-1-klingeltaster-maxior~2.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-xdm10-pro-video-tuersprechanlage-mit-austauschbarem-namensschild-2-draht-bus-1-klingeltaster-maxior", "rating": null, "review_count": null, "has_variants": true, "colours": ["Schwarz", "Edelstahl", "Grau", "Eisenglimmer", "Anthrazit", "Weiß", "Wunschfarbe"]}], "paketbox": [{"product_id": "42743", "name": "Metzler Paketbox mit Briefkasten | personalisiert mit Gravur | Edelstahl-Namensschild | mit Briefeinwurf | Taren", "price": 339.0, "image": "https://edelstahl-tuerklingel.de/media/image/product/42743/sm/metzler-paketbox-mit-briefkasten-personalisiert-mit-gravur-edelstahl-namensschild-mit-briefeinwurf-taren.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-paketbox-mit-briefkasten-personalisiert-mit-gravur-edelstahl-namensschild-mit-briefeinwurf-taren", "rating": 5.0, "review_count": 42, "has_variants": true, "colours": ["Schwarz", "Grau", "Eisenglimmer", "Anthrazit", "Weiß"]}, {"product_id": "44077", "name": "Metzler Paketbox | Extra großes Volumen | Höhenverstellbare Füße | Optionale Beschriftung | Anthrazit | Ben", "price": 699.0, "image": "https://edelstahl-tuerklingel.de/media/image/product/44077/sm/metzler-paketbox-extra-grosses-volumen-hoehenverstellbare-fuesse-optionale-beschriftung-anthrazit-ben.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-paketbox-extra-grosses-volumen-hoehenverstellbare-fuesse-optionale-beschriftung-anthrazit-ben", "rating": 5.0, "review_count": 10, "has_variants": false, "colours": ["Anthrazit"]}, {"product_id": "44319", "name": "Metzler Paketbox XL mit Briefkasten | LED | personalisiert mit Gravur | Bispo Max 2 | RAL 7016 Anthrazit", "price": 589.0, "image": "https://edelstahl-tuerklingel.de/media/image/product/44319/sm/metzler-paketbox-xl-mit-briefkasten-led-personalisiert-mit-gravur-bispo-max-2-ral-7016-anthrazit~2.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-paketbox-xl-mit-briefkasten-led-personalisiert-mit-gravur-bispo-max-2-ral-7016-anthrazit", "rating": 5.0, "review_count": 6, "has_variants": false, "colours": ["Anthrazit"]}]}, "extra": {"klingel_unter70": [{"product_id": "10010", "name": "Metzler Türklingel Anthrazit | Magneto", "price": 39.99, "image": "https://edelstahl-tuerklingel.de/media/image/product/10010/sm/metzler-tuerklingel-anthrazit-magneto.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-tuerklingel-anthrazit-magneto", "rating": null, "review_count": null, "has_variants": false, "colours": ["Anthrazit"]}, {"product_id": "24981", "name": "Metzler Türklingel Aufputz Anthrazit austauschbare Namensschilder | Serie Otis", "price": 34.99, "image": "https://edelstahl-tuerklingel.de/media/image/product/24981/sm/metzler-tuerklingel-aufputz-anthrazit-austauschbare-namensschilder-serie-otis.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-tuerklingel-aufputz-anthrazit-austauschbare-namensschilder-serie-otis", "rating": 4.5, "review_count": 23, "has_variants": true, "colours": ["Anthrazit"]}, {"product_id": "6678", "name": "Metzler Türklingel Anthrazit Gravur LED-Taster | Alan Slim", "price": 69.99, "image": "https://edelstahl-tuerklingel.de/media/image/product/6678/sm/metzler-tuerklingel-anthrazit-gravur-led-taster-alan-slim.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-tuerklingel-anthrazit-gravur-led-taster-alan-slim", "rating": null, "review_count": null, "has_variants": false, "colours": ["Anthrazit"]}], "klingel_funk": [{"product_id": "28906", "name": "Metzler Funkklingel Anthrazit Gravur | Paloma", "price": 109.0, "image": "https://edelstahl-tuerklingel.de/media/image/product/28906/sm/metzler-funkklingel-anthrazit-gravur-paloma.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-funkklingel-anthrazit-gravur-paloma", "rating": null, "review_count": null, "has_variants": false, "colours": ["Anthrazit"]}, {"product_id": "30725", "name": "Metzler Funkklingel Anthrazit austauschbare Namensschilder | Tara Slim M3", "price": 149.0, "image": "https://edelstahl-tuerklingel.de/media/image/product/30725/sm/metzler-funkklingel-anthrazit-austauschbare-namensschilder-tara-slim-m3.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-funkklingel-anthrazit-austauschbare-namensschilder-tara-slim-m3", "rating": null, "review_count": null, "has_variants": false, "colours": ["Anthrazit"]}, {"product_id": "43346", "name": "Metzler Funkklingel Edelstahl Anthrazit mit Gravur | Selma", "price": 119.0, "image": "https://edelstahl-tuerklingel.de/media/image/product/4620/sm/metzler-funkklingel-edelstahl-anthrazit-mit-gravur-selma.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-funkklingel-edelstahl-anthrazit-mit-gravur-selma", "rating": 5.0, "review_count": 3, "has_variants": true, "colours": ["Schwarz", "Anthrazit"]}], "klingel_weiss": [{"product_id": "26495", "name": "Metzler Türklingel Edelstahl Weiß Lasergravur + LED-Taster | Sena", "price": 39.99, "image": "https://edelstahl-tuerklingel.de/media/image/product/26495/sm/metzler-tuerklingel-edelstahl-weiss-lasergravur-led-taster-sena.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-tuerklingel-edelstahl-weiss-lasergravur-led-taster-sena", "rating": null, "review_count": null, "has_variants": true, "colours": ["Edelstahl", "Weiß"]}, {"product_id": "5234", "name": "Metzler Türklingel Weiß austauschbares Namensschild Gravur | Otto Slim", "price": 39.99, "image": "https://edelstahl-tuerklingel.de/media/image/product/5234/sm/metzler-tuerklingel-weiss-austauschbares-namensschild-gravur-otto-slim.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-tuerklingel-weiss-austauschbares-namensschild-gravur-otto-slim", "rating": null, "review_count": null, "has_variants": false, "colours": ["Edelstahl"]}, {"product_id": "35858", "name": "Metzler Türklingel LED Weiß Edelstahl 3D-Namensschild | Sora", "price": 49.99, "image": "https://edelstahl-tuerklingel.de/media/image/product/30860/sm/metzler-tuerklingel-led-weiss-edelstahl-3d-namensschild-sora.jpg", "url": "https://edelstahl-tuerklingel.de/metzler-tuerklingel-led-weiss-edelstahl-3d-namensschild-sora", "rating": 5.0, "review_count": 5, "has_variants": true, "colours": ["Schwarz", "Edelstahl", "Anthrazit", "Weiß"]}]}};
+  var F = DATA.families, X = DATA.extra;
+  var SUGGESTIONS = [
+    "Haben Sie Türklingeln mit LED-Beleuchtung?",
+    "Gibt es Briefkästen aus Edelstahl mit Zeitungsfach?",
+    "Bieten Sie Sprechanlagen mit integrierter Kamera an?",
+    "Verkaufen Sie Paketboxen für besonders große Pakete?"
+  ];
+  var ANSWERS = {
+    klingel: "Gern – hier sind unsere beliebtesten Türklingeln mit LED-beleuchtetem Taster, alle aus Edelstahl und mit Gravur personalisierbar.",
+    briefkasten: "Hier finden Sie unsere Briefkästen mit integriertem Zeitungsfach – vom Wandmodell bis zum Standbriefkasten.",
+    sprechanlage: "Diese Video-Sprechanlagen zeigen Ihnen, wer vor der Tür steht – mit Kamera, Innenstation und App-Anbindung je nach Modell.",
+    paketbox: "Für große Sendungen empfehlen sich unsere Paketboxen mit integriertem Briefkasten – der Bote legt ab, Sie entnehmen bequem.",
+    unter70: "Unter 70 € bleiben diese Modelle – ebenfalls aus Edelstahl, mit austauschbaren Namensschildern oder Gravur.",
+    funk: "Diese Funkklingeln kommen ohne Kabel zum Gong aus – die Taster lassen sich wie gewohnt beschriften.",
+    weiss: "In Weiß erhältlich sind diese Modelle – die Abbildungen zeigen die Standardfarbe, Weiß wählen Sie im Shop als Variante.",
+    schwarz: "In Schwarz bekommen Sie diese Modelle – abgebildet in der Standardfarbe, Schwarz wählen Sie im Shop als Variante.",
+    fallback: "Gern helfe ich bei der Auswahl. Dies sind drei unserer meistverkauften Produkte – oder nennen Sie mir, wonach Sie suchen."
+  };
+  var CHIPS = {
+    klingel: ["Unter 70 €", "In Weiß", "In Schwarz", "Mit Funk"],
+    briefkasten: ["In Weiß", "In Schwarz", "In Grau", "Mit Standfuß"],
+    sprechanlage: ["Mit App", "Zweifamilienhaus", "In Weiß"],
+    paketbox: ["Mit Klingel", "In Weiß", "In Schwarz"],
+    fallback: ["Türklingeln", "Briefkästen", "Paketboxen", "Sprechanlagen"]
+  };
+  var fold = function (s) { return (s || "").toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss"); };
+  var cards = function (list, note) {
+    return list.map(function (p) {
+      var q = {}; for (var k in p) if (k !== "colours") q[k] = p[k];
+      if (note) q.color_note = note;
+      return q;
+    });
+  };
+  var byId = {};
+  Object.keys(F).forEach(function (k) { F[k].forEach(function (p) { byId[p.product_id] = { p: p, fam: k }; }); });
+  Object.keys(X).forEach(function (k) { X[k].forEach(function (p) { byId[p.product_id] = byId[p.product_id] || { p: p, fam: "klingel" }; }); });
+  var familyOf = function (body) {
+    var ids = body.shown_product_ids || [];
+    for (var i = 0; i < ids.length; i++) if (byId[ids[i]]) return byId[ids[i]].fam;
+    var h = body.history || [];
+    for (var j = h.length - 1; j >= 0; j--) if (h[j].role === "user") { var f = classify(h[j].content); if (f) return f; }
+    return null;
+  };
+  var classify = function (msg) {
+    var m = fold(msg);
+    if (/klingel|doorbell|bell/.test(m)) return "klingel";
+    if (/briefkast|zeitungsfach|mailbox|letterbox/.test(m)) return "briefkasten";
+    if (/sprechanlage|kamera|camera|video|intercom|wer klingelt|wer vor der tuer/.test(m)) return "sprechanlage";
+    if (/paket|parcel|package/.test(m)) return "paketbox";
+    return null;
+  };
+  var inColour = function (list, colour) {
+    return list.filter(function (p) { return (p.colours || []).some(function (c) { return fold(c) === fold(colour); }); });
+  };
+  var seq = 100;
+  var reply = function (answer, list, chips, follow) {
+    return { answer: answer, products: list, refine_suggestions: chips || [], follow_up_question: follow || "",
+             interaction_id: ++seq, feedback_token: "showcase-" + seq };
+  };
+  var chat = function (body) {
+    var m = fold(body.message), fam = classify(body.message);
+    if (body.is_refinement || !fam) {
+      var cur = familyOf(body) || "klingel";
+      if (/unter 70/.test(m)) return reply(ANSWERS.unter70, cards(X.klingel_unter70), ["In Weiß", "In Schwarz", "Mit Funk"]);
+      if (/funk/.test(m)) return reply(ANSWERS.funk, cards(X.klingel_funk), ["Unter 70 €", "In Weiß"]);
+      if (/in weiss/.test(m)) {
+        // Sticky colour: the shown cards that come in white stay first, then
+        // the list is filled with other white models of the family (up to 3).
+        var keep = inColour(F[cur], "Weiß");
+        var pool = cur === "klingel" ? X.klingel_weiss : F[cur];
+        var list = keep.slice();
+        pool.forEach(function (p) { if (list.length < 3 && !list.some(function (q) { return q.product_id === p.product_id; })) list.push(p); });
+        return reply(ANSWERS.weiss, cards(list, "In Weiß erhältlich"), (CHIPS[cur] || []).filter(function (c) { return c !== "In Weiß"; }));
+      }
+      if (/in schwarz/.test(m)) {
+        var keepB = inColour(F[cur], "Schwarz");
+        return reply(ANSWERS.schwarz, cards(keepB.length ? keepB : F[cur], "In Schwarz erhältlich"), (CHIPS[cur] || []).filter(function (c) { return c !== "In Schwarz"; }));
+      }
+      if (/in grau/.test(m)) return reply(ANSWERS.weiss.replace(/Weiß/g, "Grau"), cards(F[cur], "In Grau erhältlich"), (CHIPS[cur] || []).filter(function (c) { return c !== "In Grau"; }));
+      if (fam) return reply(ANSWERS[fam], cards(F[fam]), CHIPS[fam]);
+      if (/mit klingel|mit app|zweifamilien|standfuss/.test(m)) return reply(ANSWERS[cur], cards(F[cur]), CHIPS[cur]);
+      var mix = [F.klingel[0], F.briefkasten[0], F.paketbox[0]];
+      return reply(ANSWERS.fallback, cards(mix), CHIPS.fallback);
+    }
+    return reply(ANSWERS[fam], cards(F[fam]), CHIPS[fam]);
+  };
+  var json = function (obj, delay) {
+    return new Promise(function (res) {
+      setTimeout(function () {
+        res(new Response(JSON.stringify(obj), { status: 200, headers: { "Content-Type": "application/json" } }));
+      }, delay || 0);
+    });
+  };
+  var realFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    if (url.indexOf(API) !== 0) return realFetch(input, init);
+    var path = url.slice(API.length);
+    if (path.indexOf("/api/suggestions/topics") === 0) return json({ topics: [] }, 120);
+    if (path.indexOf("/api/suggestions") === 0) return json({ suggestions: SUGGESTIONS }, 260);
+    if (path.indexOf("/api/chat/feedback") === 0) return json({ ok: true }, 150);
+    if (path.indexOf("/api/chat") === 0) {
+      var body = {}; try { body = JSON.parse(init && init.body || "{}"); } catch (e) {}
+      return json(chat(body), 900 + Math.random() * 500);
+    }
+    return json({}, 50);
+  };
+})();
+</script>
+<script>
+/*!
+ * ProductChat embeddable widget — drop-in for JTL-Shop 5 (NOVA/custom templates) or any site.
+ * Usage:  <script src="https://<backend>/productchat-widget.js" defer><\/script>
+ * Config (optional): data-api="https://<backend>"  data-category="Briefkästen"
+ *                    or window.ProductChatConfig = { api, category, productId }.
+ * GTM note: inside a GTM Custom-HTML tag, document.currentScript is NULL, so the
+ *           data-* attributes do NOT work there — set window.ProductChatConfig
+ *           BEFORE the loader, or inject a real <script src> element.
+ * Self-contained: renders in a Shadow DOM so it never clashes with the shop CSS.
+ * Talks only to the PUBLIC endpoints (/api/chat, /api/suggestions, /api/chat/feedback).
+ * UI language: German (the shop's customers); all strings live in the T table below.
+ */
+(function () {
+  "use strict";
+  if (window.__productChatLoaded) return;
+  window.__productChatLoaded = true;
+
+  var script = document.currentScript;
+  var cfg = window.ProductChatConfig || {};
+  var API = (cfg.api || (script && script.getAttribute("data-api")) ||
+             (script && script.src ? new URL(script.src).origin : "")).replace(/\/+$/, "");
+  if (!API) {
+    // Inside a GTM Custom-HTML tag document.currentScript is null, so the API
+    // origin can't be derived. Fail loudly for the integrator instead of
+    // rendering a launcher whose every request hits the shop's own origin.
+    if (window.console) console.warn("[ProductChat] No API origin — set window.ProductChatConfig = { api: 'https://<backend>' } BEFORE the loader, or embed a real <script src>.");
+    return;
+  }
+
+  // ---- UI strings (German-first; single place to translate) -----------------
+  var T = {
+    launcher: "Produktberater",
+    title: "Produktberater",
+    subtitle: "Antworten aus dem Metzler-Sortiment",
+    browsing: "Sie stöbern in: ",
+    greeting: "Guten Tag!",
+    greetingText: "Ich helfe Ihnen, das passende Produkt zu finden.",
+    greetingLead: "Ich helfe Ihnen, das passende Produkt zu finden – stellen Sie eine Frage oder wählen Sie eine aus.",
+    greetingTopics: "Ich helfe Ihnen, das passende Produkt zu finden – womit möchten Sie beginnen?",
+    greetingCat: "Sie stöbern in ",
+    greetingCatTail: " – wonach suchen Sie?",
+    greetingCatLead: " – fragen Sie zum Beispiel:",
+    thinking: "Einen Moment …",
+    placeholder: "Ihre Frage …",
+    send: "Frage senden",
+    view: "Zum Produkt",
+    tax: "inkl. MwSt.",
+    errGeneric: "Entschuldigung, da ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+    errRate: "Einen Moment bitte – gerade zu viele Anfragen. Versuchen Sie es gleich noch einmal.",
+    errTimeout: "Die Antwort dauert gerade zu lange – bitte versuchen Sie es gleich noch einmal.",
+    introFallback: "Hallo! Ich beantworte Ihnen gern Fragen zu diesem Produkt – zum Beispiel zu Farben, Montage oder Alternativen.",
+    close: "Chat schließen",
+    newChat: "Neuer Chat",
+    privacy: "Datenschutzerklärung",
+    caveat: "Unser Berater antwortet mit KI",
+    feedbackAsk: "War das hilfreich?",
+    feedbackThanks: "Danke für Ihr Feedback.",
+    thumbUp: "Hilfreiche Antwort",
+    thumbDown: "Nicht hilfreiche Antwort",
+    open: "Produktberater öffnen"
+  };
+
+  // ---- category detection (context-aware suggestions) ----------------------
+  // Values MUST be the German JTL breadcrumb categories exactly as stored in the
+  // ProductChat DB — English names silently match nothing (suggestions fall back
+  // to generic templates and the chat category filter is discarded).
+  var CATEGORY_BY_SLUG = [
+    { m: "tuerklingel", c: "Türklingeln" }, { m: "klingel", c: "Türklingeln" },
+    { m: "briefkasten", c: "Briefkästen" }, { m: "tuersprech", c: "Video Sprechanlagen" },
+    { m: "sprechanlage", c: "Video Sprechanlagen" }, { m: "paketbox", c: "Paketboxen" },
+    { m: "paketkasten", c: "Paketboxen" }, { m: "hausnummer", c: "Hausnummern" },
+    { m: "muelltonnenbox", c: "Mülltonnenboxen" }, { m: "sicherheit", c: "Sicherheitstechnik" },
+  ];
+  function detectCategory() {
+    if (cfg.category || (script && script.getAttribute("data-category")))
+      return cfg.category || script.getAttribute("data-category");
+    var p = (location.pathname || "").toLowerCase();
+    for (var i = 0; i < CATEGORY_BY_SLUG.length; i++)
+      if (p.indexOf(CATEGORY_BY_SLUG[i].m) !== -1) return CATEGORY_BY_SLUG[i].c;
+    return null;
+  }
+
+  // ---- product detection: read the PDP's JSON-LD `sku` (launch context) -----
+  // When embedded on a product page, this anchors the assistant to that product
+  // so questions like "welche Farben?" resolve without the user restating it.
+  function detectProductId() {
+    if (cfg.productId || (script && script.getAttribute("data-product-id")))
+      return String(cfg.productId || script.getAttribute("data-product-id"));
+    try {
+      var blocks = document.querySelectorAll('script[type="application/ld+json"]');
+      for (var i = 0; i < blocks.length; i++) {
+        var data; try { data = JSON.parse(blocks[i].textContent); } catch (e) { continue; }
+        var items = Array.isArray(data) ? data : (data["@graph"] || [data]);
+        for (var j = 0; j < items.length; j++) {
+          var it = items[j]; if (!it) continue;
+          var t = it["@type"];
+          var isProduct = t === "Product" || (Array.isArray(t) && t.indexOf("Product") !== -1);
+          // sku/productID match the catalog's product_id; mpn deliberately NOT
+          // used (JTL mpn formats never match and would silently miss).
+          if (isProduct) { var id = it.sku || it.productID; if (id) return String(id); }
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  // ---- state ---------------------------------------------------------------
+  // First screen: the starter QUESTIONS by default (user decision 2026-12-22).
+  // Photo tiles of the product families are opt-in: data-topics="true" or
+  // ProductChatConfig.topics = true.
+  var SHOW_TOPICS = !!(cfg.topics || (script && script.getAttribute("data-topics") === "true"));
+  // Privacy policy link under the composer (the shopper's text leaves the
+  // shop's origin). Defaults to the shop's Datenschutzerklärung; override with
+  // data-privacy-url or ProductChatConfig.privacyUrl.
+  var PRIVACY_URL = cfg.privacyUrl || (script && script.getAttribute("data-privacy-url")) || "https://metzlergmbh.de/datenschutz";
+  var state = { open: false, loading: false, messages: [], suggestions: [], topics: [],
+                category: detectCategory(), productId: detectProductId() };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  // Only http(s) URLs may land in href/src — a catalog record carrying a
+  // javascript: URL must never become a clickable card (XSS guard).
+  function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+  // German price formatting: 1.234,56 € (falls back to a simple form).
+  function fmtPrice(v) {
+    try { return new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(v); }
+    catch (e) { return Number(v).toFixed(2).replace(".", ",") + " €"; }
+  }
+  // Every request is bounded: without a timeout a stalled connection (mobile
+  // handoff, captive portal, a hung upstream) left the typing dots spinning and
+  // the input disabled forever — the customer's only way out was a reload.
+  // 45 s sits above the backend's worst case (two LLM calls, each retried on
+  // 429 with capped backoff): at 30 s the widget gave up while the answer was
+  // still being generated — tokens spent, interaction logged, shopper retried.
+  var REQUEST_TIMEOUT_MS = 45000;
+  var inflight = null;   // AbortController of the current chat request (reset cancels it)
+  var reqSeq = 0;        // monotonic id: an answer to a superseded request is dropped
+  var scrollIntent = null; // "bottom" while waiting for an answer, "answer" once it lands
+  // Motion bookkeeping: render() rebuilds the whole DOM, so without this every
+  // bubble would re-animate on each re-render (a thumbs click, chips arriving).
+  // Only what is NEW since the previous render gets the entrance animation.
+  var renderedCount = 0;    // messages already on screen after the last render
+  var typingShown = false;  // typing indicator already on screen
+  var startersShown = false; // starter rows already on screen (they cascade in only when new)
+  // The launcher never re-renders: it swaps between its `in` and `out`
+  // states so the open/close handoff with the panel can cross-fade.
+  var launchEl = null, launchShown = false;
+  function showLauncher() {
+    if (!launchEl) return;
+    launchEl.classList.remove("out");
+    if (!launchShown) launchEl.classList.add("first");   // page load: let the page settle first
+    launchEl.classList.add("in");
+    launchEl.removeAttribute("aria-hidden"); launchEl.removeAttribute("tabindex");
+    launchShown = true;
+  }
+  function hideLauncher() {
+    if (!launchEl) return;
+    launchEl.classList.remove("in", "first");
+    launchEl.classList.add("out");
+    launchEl.setAttribute("aria-hidden", "true"); launchEl.setAttribute("tabindex", "-1");
+  }
+  function reducedMotion() {
+    try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+  }
+  function api(path, opts, ctrl) {
+    var c = ctrl || (window.AbortController ? new AbortController() : null);
+    var timer = c ? setTimeout(function () { c.timedOut = true; c.abort(); }, REQUEST_TIMEOUT_MS) : null;
+    var init = Object.assign({ headers: { "Content-Type": "application/json" } }, opts || {});
+    if (c) init.signal = c.signal;
+    return fetch(API + path, init)
+      .then(function (r) {
+        if (timer) clearTimeout(timer);
+        if (!r.ok) { var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+        return r.json();
+      }, function (err) {
+        if (timer) clearTimeout(timer);
+        if (c && c.timedOut) { var t = new Error("timeout"); t.timeout = true; throw t; }
+        throw err;
+      });
+  }
+
+  // ---- styles (scoped inside the shadow root) ------------------------------
+  // Surface = the Metzler design-system kit (metzler-tokens.css v1.73): the
+  // shop's font stack, teal #015253 as the only accent, graphite neutrals,
+  // kit radii (4 / 8 / 12 px, pill), kit shadows, kit ease — flat white
+  // surfaces with hairlines, no gradients, no glow, no blur off a photo, no
+  // overshoot motion, nothing under 12 px, no focus rings (keyboard focus
+  // shows the hover look). That is also what keeps it from reading "generated".
+  // ---- design system of the widget (one set of decisions, applied everywhere)
+  //  surfaces  white sheet · tone wells #F5F6FA for what the assistant says ·
+  //            ONE tint #E3F2F0 for what the shopper says · hairline
+  //            rgba(26,23,27,.1) · depth only on the sheet itself (kit modal shadow)
+  //  accent    teal #015253 only where something can be done: send, hover, links
+  //  type      14/1.5 body · 15/700 titles · 20/700 welcome · 12 meta; ink #1A171B,
+  //            text #2E2E36, muted #6A6A6A, faint #A1A1A1 — never under 12 px
+  //  grid      4 px; 20 px sheet inset, 16 px between turns, 8 px inside a group
+  //  radii     sheet 12 · cards/options/field 10 · bubbles 12 with a 4 px tail corner
+  //  motion    kit ease .2,.8,.2,1; 160–240 ms; nothing bounces, nothing pulses for show
+  var CSS = "\
+  :host{ all: initial; }\
+  *{ box-sizing:border-box; font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }\
+  button{ font:inherit; }\
+  .launch{ position:fixed; bottom:24px; right:24px; z-index:2147483000; width:56px; height:56px; padding:0; display:flex; align-items:center; justify-content:center; border:0; border-radius:50%; cursor:pointer; color:#fff; background:#015253; box-shadow:0 12px 32px -12px rgba(1,82,83,.55), 0 2px 6px rgba(26,23,27,.08); transition:background .15s ease, transform .12s cubic-bezier(.2,.8,.2,1); will-change:opacity; }\
+  .launch:hover, .launch:focus-visible{ background:#014A4B; outline:none; }\
+  .launch:active{ transform:scale(.94); }\
+  .launch.in{ animation:pcLaunchIn .24s cubic-bezier(.16,1,.3,1) backwards; }\
+  .launch.first{ animation:pcLaunchPop .56s cubic-bezier(.34,1.45,.64,1) .3s backwards; }\
+  .launch.out{ opacity:0; visibility:hidden; pointer-events:none; animation:pcLaunchOut .12s ease-out both; }\
+  .launch svg{ width:28px; height:28px; display:block; margin-top:1px; }\
+  @keyframes pcLaunchIn{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } }\
+  @keyframes pcLaunchPop{ from{ opacity:0; transform:translateY(10px) scale(.6); } to{ opacity:1; transform:none; } }\
+  @keyframes pcLaunchOut{ from{ opacity:1; visibility:visible; } to{ opacity:0; visibility:hidden; } }\
+  .panel{ position:fixed; bottom:24px; right:24px; z-index:2147483000; width:400px; max-width:calc(100vw - 32px); height:min(640px, calc(100vh - 48px)); height:min(640px, calc(100dvh - 48px)); background:#fff; border:1px solid rgba(26,23,27,.08); border-radius:12px; box-shadow:0 1.25rem 3.75rem rgba(0,0,0,.18), 0 .25rem 1rem rgba(0,0,0,.08); display:flex; flex-direction:column; overflow:hidden; color:#2E2E36; transform-origin:bottom right; }\
+  .panel.pc-fresh{ height:auto; max-height:min(640px, calc(100vh - 48px)); max-height:min(640px, calc(100dvh - 48px)); }\
+  .panel.opening{ animation:pcOpen .34s cubic-bezier(.16,1,.3,1) both; }\
+  .panel.closing{ animation:pcClose .15s cubic-bezier(.4,0,1,1) both; }\
+  .panel.pc-resize{ transition:height .3s cubic-bezier(.16,1,.3,1); }\
+  @keyframes pcOpen{ from{ opacity:0; transform:translate(6px,12px) scale(.94); } to{ opacity:1; transform:none; } }\
+  @keyframes pcClose{ from{ opacity:1; transform:none; } to{ opacity:0; transform:translate(6px,10px) scale(.94); } }\
+  @keyframes pcContentIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }\
+  @keyframes pcRowIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }\
+  @keyframes pcSlideUp{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:none; } }\
+  @keyframes pcSlideDown{ from{ opacity:1; transform:none; } to{ opacity:0; transform:translateY(24px); } }\
+  @keyframes pcRise{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }\
+  @keyframes pcRiseSoft{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }\
+  @keyframes pcPopUser{ from{ opacity:0; transform:translate(8px,6px) scale(.9); } to{ opacity:1; transform:none; } }\
+  @keyframes pcTypingIn{ from{ opacity:0; transform:translateY(6px) scale(.92); } to{ opacity:1; transform:none; } }\
+  .row.in{ animation:pcRiseSoft .36s cubic-bezier(.16,1,.3,1) both; }\
+  .row.u.in{ animation:none; } .row.u.in .bub{ transform-origin:100% 100%; animation:pcPopUser .3s cubic-bezier(.16,1,.3,1) backwards; }\
+  .typing.in{ transform-origin:0 100%; animation:pcTypingIn .28s cubic-bezier(.16,1,.3,1) .35s backwards; }\
+  .row.in .cards .card{ animation:pcRiseSoft .36s cubic-bezier(.16,1,.3,1) both; animation-delay:.08s; }\
+  .row.in .cards .card:nth-child(2){ animation-delay:.13s; } .row.in .cards .card:nth-child(3){ animation-delay:.18s; } .row.in .cards .card:nth-child(n+4){ animation-delay:.23s; }\
+  .chips.in .chip{ animation:pcRiseSoft .36s cubic-bezier(.16,1,.3,1) both; animation-delay:.2s; }\
+  .chips.in .chip:nth-child(2){ animation-delay:.24s; } .chips.in .chip:nth-child(3){ animation-delay:.28s; } .chips.in .chip:nth-child(4){ animation-delay:.32s; } .chips.in .chip:nth-child(5){ animation-delay:.36s; } .chips.in .chip:nth-child(n+6){ animation-delay:.4s; }\
+  @media (min-width:601px){ .panel.opening .welcome, .panel.opening .foot{ animation:pcContentIn .42s cubic-bezier(.16,1,.3,1) .07s backwards; } }\
+  .starters.in .starter{ animation:pcRowIn .52s cubic-bezier(.16,1,.3,1) both; animation-delay:.12s; } .starters.in .starter:nth-child(2){ animation-delay:.17s; } .starters.in .starter:nth-child(3){ animation-delay:.22s; } .starters.in .starter:nth-child(n+4){ animation-delay:.27s; }\
+  @media (prefers-reduced-motion: reduce){ .panel.opening, .launch.in, .launch.first, .row.in, .row.u.in, .typing.in, .row.in .cards .card, .chips.in .chip, .panel.opening .welcome, .panel.opening .foot, .starters.in .starter{ animation:pcFadeIn .12s ease both; animation-delay:0s; } .panel.closing, .launch.out{ animation:pcFadeOut .12s ease both; } .typing.in{ animation-delay:.35s; } .row.u.in .bub{ animation:none; } .launch:active{ transform:none; } .panel.pc-resize{ transition:none; } .typing i{ animation:none; opacity:.6; transform:none; } .starter:hover > svg, a.card:hover .chev, .topic:hover .lb svg, .topic:hover img{ transform:none; } }\
+  @keyframes pcFadeIn{ from{ opacity:0; } to{ opacity:1; } }\
+  @keyframes pcFadeOut{ from{ opacity:1; } to{ opacity:0; } }\
+  .hd{ display:flex; align-items:center; gap:12px; height:64px; padding:0 12px 0 20px; background:#015253; color:#fff; flex:none; }\
+  .hd .mk{ width:28px; height:28px; display:block; flex:none; background:#fff; border-radius:1px; }\
+  .hd .tt{ flex:1; min-width:0; } .hd b{ display:block; font-size:15px; font-weight:700; color:#fff; line-height:1.3; letter-spacing:-.005em; }\
+  .hd small{ display:block; font-size:12px; color:rgba(255,255,255,.72); line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }\
+  .hd button{ width:32px; height:32px; border:0; border-radius:8px; background:none; color:rgba(255,255,255,.85); cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none; padding:0; transition:background .15s ease, color .15s ease; }\
+  .hd button:hover, .hd button:focus-visible{ background:rgba(255,255,255,.14); color:#fff; outline:none; }\
+  .hd button svg{ width:20px; height:20px; display:block; }\
+  .body{ flex:1; min-height:0; overflow-y:auto; padding:20px; background:#fff; display:flex; flex-direction:column; gap:16px; }\
+  .body::-webkit-scrollbar{ width:10px; }\
+  .body::-webkit-scrollbar-track{ background:transparent; }\
+  .body::-webkit-scrollbar-thumb{ background-color:transparent; border-radius:10px; border:3px solid transparent; background-clip:content-box; transition:background-color .2s ease; }\
+  .body:hover::-webkit-scrollbar-thumb, .body:focus-within::-webkit-scrollbar-thumb{ background-color:rgba(26,23,27,.18); }\
+  .body::-webkit-scrollbar-thumb:hover{ background-color:rgba(26,23,27,.3); }\
+  @supports not selector(::-webkit-scrollbar){ .body{ scrollbar-width:thin; scrollbar-color:rgba(26,23,27,.18) transparent; } }\
+  .row{ display:flex; } .row.u{ justify-content:flex-end; } .row.a{ justify-content:flex-start; }\
+  .row.a > div{ width:100%; min-width:0; } .row.u > div{ max-width:80%; min-width:0; }\
+  .bub{ padding:10px 14px; border-radius:12px; font-size:14px; line-height:1.5; white-space:pre-wrap; overflow-wrap:break-word; }\
+  .u .bub{ background:#E3F2F0; color:#1A171B; border-bottom-right-radius:4px; }\
+  .a .bub{ width:fit-content; max-width:100%; background:#F5F6FA; color:#2E2E36; border-bottom-left-radius:4px; }\
+  .typing{ align-self:flex-start; display:inline-flex; align-items:center; gap:4px; padding:16px 14px; background:#F5F6FA; border-radius:12px; border-bottom-left-radius:4px; }\
+  .typing i{ width:6px; height:6px; border-radius:50%; background:#6A6A6A; display:block; opacity:.3; animation:pctype 1.2s infinite ease-in-out; }\
+  .typing i:nth-child(2){ animation-delay:.15s; } .typing i:nth-child(3){ animation-delay:.3s; }\
+  @keyframes pctype{ 0%,60%,100%{ transform:translateY(0); opacity:.45; } 30%{ transform:translateY(-4px); opacity:1; } }\
+  .cards{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }\
+  .card{ display:flex; align-items:center; gap:14px; padding:12px 14px 12px 12px; background:#fff; border:1px solid rgba(26,23,27,.1); border-radius:10px; text-decoration:none; color:inherit; transition:border-color .15s ease, box-shadow .15s ease; }\
+  a.card:hover, a.card:focus-visible{ border-color:#9FC9C5; box-shadow:0 .25rem 1.25rem rgba(0,0,0,.10); outline:none; }\
+  a.card:hover .nm, a.card:focus-visible .nm{ color:#015253; }\
+  .card .nm{ transition:color .15s ease; }\
+  .card .chev{ width:16px; height:16px; flex:none; color:#BFBFC2; transition:color .15s ease, transform .18s cubic-bezier(.2,.8,.2,1); }\
+  .card .chev svg{ width:16px; height:16px; display:block; }\
+  a.card:hover .chev, a.card:focus-visible .chev{ color:#015253; transform:translateX(2px); }\
+  .card img{ width:72px; height:72px; border-radius:8px; object-fit:cover; background:#F5F6FA; box-shadow:inset 0 0 0 1px rgba(26,23,27,.06); flex:none; align-self:flex-start; }\
+  .card .ct{ flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; }\
+  .card .nm{ font-size:14px; font-weight:700; color:#1A171B; line-height:1.4; letter-spacing:-.005em; }\
+  .card .rt{ display:flex; align-items:center; gap:6px; }\
+  .card .rt-s{ position:relative; display:inline-block; font-size:12px; line-height:1; letter-spacing:1px; color:#DADADA; }\
+  .card .rt-s i{ position:absolute; left:0; top:0; overflow:hidden; white-space:nowrap; color:#FFC041; letter-spacing:1px; }\
+  .card .rc{ font-size:12px; color:#6A6A6A; }\
+  .card .tags{ display:flex; flex-wrap:wrap; gap:4px; }\
+  .card .tag{ font-size:12px; line-height:1.4; font-weight:500; color:#54545C; background:#F5F6FA; border-radius:6px; padding:2px 7px; white-space:nowrap; }\
+  .card .pr{ display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; margin-top:1px; }\
+  .card .pr b{ font-size:15px; font-weight:700; color:#1A171B; white-space:nowrap; font-variant-numeric:tabular-nums; }\
+  .card .pr small{ font-size:12px; color:#6A6A6A; white-space:nowrap; }\
+  .fu{ margin-top:8px; font-size:14px; line-height:1.5; color:#2E2E36; background:#F5F6FA; border-radius:12px; padding:10px 14px; }\
+  .fb{ display:inline-flex; align-items:center; align-self:flex-start; height:32px; margin-top:12px; padding:0 2px 0 12px; border:1px solid rgba(26,23,27,.1); border-radius:624.94rem; background:#fff; }\
+  .fb .fbl{ font-size:12px; line-height:1; color:#6A6A6A; padding-right:10px; border-right:1px solid rgba(26,23,27,.1); }\
+  .fb button{ width:30px; height:28px; border:0; background:none; cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center; color:#A1A1A1; transition:color .15s ease, background .15s ease; }\
+  .fb button:first-of-type{ margin-left:2px; border-radius:14px 4px 4px 14px; } .fb button:last-of-type{ border-radius:4px 14px 14px 4px; }\
+  .fb button svg{ width:15px; height:15px; display:block; fill:none; }\
+  .fb button:hover, .fb button:focus-visible{ color:#015253; background:#F5F6FA; outline:none; }\
+  .fb button.on-up, .fb button.on-dn{ color:#015253; background:#E3F2F0; } .fb button.on-up svg, .fb button.on-dn svg{ fill:currentColor; }\
+  .welcome{ padding:4px 0 0; }\
+  .welcome h3{ margin:0 0 6px; font-size:20px; font-weight:700; line-height:1.3; letter-spacing:-.01em; color:#1A171B; }\
+  .welcome p{ margin:0; font-size:14px; line-height:1.5; color:#54545C; max-width:30em; }\
+  .topics{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; }\
+  .topic{ display:flex; flex-direction:column; padding:0; border:1px solid rgba(26,23,27,.1); border-radius:10px; background:#fff; overflow:hidden; cursor:pointer; text-align:left; color:inherit; transition:border-color .15s ease, box-shadow .15s ease; }\
+  .topic .im{ display:block; aspect-ratio:4/3; background:#fff; overflow:hidden; border-bottom:1px solid rgba(26,23,27,.06); }\
+  .topic img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s cubic-bezier(.2,.8,.2,1); }\
+  .topic .lb{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 10px 10px 12px; font-size:13px; font-weight:700; line-height:1.3; color:#1A171B; }\
+  .topic .lb svg{ width:14px; height:14px; flex:none; color:#BFBFC2; transition:color .15s ease, transform .18s cubic-bezier(.2,.8,.2,1); }\
+  .topic:hover, .topic:focus-visible{ border-color:#9FC9C5; box-shadow:0 .25rem 1.25rem rgba(0,0,0,.10); outline:none; }\
+  .topic:hover .lb svg, .topic:focus-visible .lb svg{ color:#015253; transform:translateX(2px); }\
+  .topic:hover img, .topic:focus-visible img{ transform:scale(1.04); }\
+  .starters{ display:flex; flex-direction:column; gap:8px; margin-top:20px; }\
+  .starter{ display:flex; align-items:center; gap:12px; width:100%; padding:10px 14px 10px 10px; border:1px solid rgba(26,23,27,.1); border-radius:10px; background:#fff; text-align:left; font-size:14px; font-weight:500; line-height:1.4; color:#2E2E36; cursor:pointer; transition:background .15s ease, border-color .15s ease, color .15s ease; }\
+  .starter .ic{ width:40px; height:40px; border-radius:8px; background:#F5F6FA; color:#015253; display:flex; align-items:center; justify-content:center; flex:none; transition:background .15s ease; }\
+  .starter .ic svg{ width:20px; height:20px; display:block; margin:0; color:#015253; transform:none; }\
+  .starter > svg{ width:16px; height:16px; flex:none; margin-left:auto; color:#BFBFC2; transition:color .15s ease, transform .18s cubic-bezier(.2,.8,.2,1); }\
+  .starter:hover, .starter:focus-visible{ background:#fff; border-color:#9FC9C5; color:#1A171B; outline:none; }\
+  .starter:hover .ic, .starter:focus-visible .ic{ background:#E3F2F0; }\
+  .starter:hover > svg, .starter:focus-visible > svg{ color:#015253; transform:translateX(2px); }\
+  .starter:active{ background:#F2F6F6; color:#015253; }\
+  .foot{ border-top:1px solid rgba(26,23,27,.08); background:#F5F6FA; flex:none; }\
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; padding:12px 20px 0; }\
+  .chip{ font-size:13px; line-height:1.4; padding:7px 12px; background:#fff; border:1px solid rgba(26,23,27,.14); border-radius:624.94rem; cursor:pointer; color:#2E2E36; font-weight:500; text-align:left; transition:border-color .15s ease, color .15s ease, background .15s ease; }\
+  .chip:hover, .chip:focus-visible{ border-color:#015253; color:#015253; background:#E3F2F0; outline:none; }\
+  .chip:active{ background:#015253; border-color:#015253; color:#fff; }\
+  .inp{ padding:12px 20px 0; }\
+  .inp .field{ position:relative; }\
+  .legal{ padding:8px 20px 14px; font-size:12px; line-height:1.4; color:#6A6A6A; text-align:center; }\
+  .legal a{ color:#6A6A6A; text-decoration:none; transition:color .15s ease; }\
+  .legal a:hover, .legal a:focus-visible{ color:#015253; text-decoration:underline; text-underline-offset:.2em; outline:none; }\
+  .inp input{ width:100%; height:48px; padding:0 54px 0 16px; font-size:16px; line-height:1.25; background:#fff; border:1px solid rgba(26,23,27,.14); border-radius:10px; outline:none; color:#1A171B; -webkit-appearance:none; appearance:none; transition:border-color .15s ease; }\
+  .inp input::placeholder{ color:#A1A1A1; }\
+  .inp input:focus{ border-color:#015253; }\
+  .inp input::-webkit-search-cancel-button{ display:none; }\
+  .inp button{ position:absolute; right:6px; top:6px; width:36px; height:36px; padding:0; border:0; border-radius:50%; background:#015253; color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .15s ease; }\
+  .inp button svg{ width:18px; height:18px; display:block; }\
+  .inp button:hover, .inp button:focus-visible{ background:#014A4B; outline:none; }\
+  .inp button:disabled{ background:#DADADA; color:#fff; cursor:default; }\
+  @media (max-width:600px){\
+    .panel, .panel.pc-fresh{ top:0; left:0; right:0; bottom:0; width:auto; height:auto; max-width:none; max-height:none; border-radius:0; border:0; }\
+    .hd{ height:calc(64px + env(safe-area-inset-top)); padding-top:env(safe-area-inset-top); }\
+    .body{ padding:16px; }\
+    .chips{ padding:12px 16px 0; } .inp{ padding:12px 16px 0; } .legal{ padding:8px 16px max(14px, env(safe-area-inset-bottom)); }\
+    .launch{ bottom:max(16px, env(safe-area-inset-bottom)); right:16px; }\
+    .panel.opening{ animation-name:pcSlideUp; animation-duration:.38s; animation-timing-function:cubic-bezier(.16,1,.3,1); }\
+    .panel.closing{ animation-name:pcSlideDown; animation-duration:.22s; animation-timing-function:ease-in; }\
+  }\
+  ";
+
+  // Line icons in the kit's weight (1.5, round caps) — one family, one size.
+  function icon(d) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + "</svg>";
+  }
+  // Launcher: a solid white speech bubble with a teal question mark — enough
+  // weight to read at 56 px from across the page (user's pick, 2026-12-22).
+  // Launcher mark: speech bubble + question mark, one 1.5 line on the 24 grid
+  // (the weight every other icon here uses), soft 3-unit corners, tail off
+  // the left base; the "?" keeps ~1.4 units of air to every bubble wall.
+  var ICON_CHAT =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M3.5 6.5a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v7.5a3 3 0 0 1-3 3H10l-4 3.3V17h.5a3 3 0 0 1-3-3z"/>' +
+    '<path d="M10 8.5a2 2 0 1 1 2.86 1.8c-.65.35-.86.75-.86 1.4"/>' +
+    '<circle cx="12" cy="14" r=".85" fill="#fff" stroke="none"/></svg>';
+  var ICON_CLOSE = icon('<path d="M6 6l12 12M18 6L6 18"/>');
+  var ICON_RESET = icon('<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/>');
+  var ICON_CHEVRON = icon('<path d="M9 6l6 6-6 6"/>');
+  var ICON_SEND = icon('<path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5z"/>');
+  // Product-family icons for the starter questions (same 1.5 line family).
+  var FAMILY_ICONS = {
+    bell:     icon('<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>'),
+    mailbox:  icon('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8"/><path d="M8 14h5"/>'),
+    parcel:   icon('<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4"/><path d="M12 11v10"/>'),
+    intercom: icon('<rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M9.5 15.5h5M9.5 18h5"/>'),
+    house:    icon('<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>'),
+    lamp:     icon('<path d="M9 18h6M10 21h4"/><path d="M8.5 14.5a5.5 5.5 0 1 1 7 0c-.8.7-1.2 1.4-1.3 2.5h-4.4c-.1-1.1-.5-1.8-1.3-2.5z"/>'),
+    camera:   icon('<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/>')
+  };
+  var FAMILY_KEYS = [
+    ["klingel", "bell"], ["briefkast", "mailbox"], ["postkast", "mailbox"], ["paketbox", "parcel"],
+    ["paketkast", "parcel"], ["sprechanlage", "intercom"], ["gegensprech", "intercom"],
+    ["hausnummer", "house"], ["leucht", "lamp"], ["lampe", "lamp"], ["strahler", "lamp"],
+    ["kamera", "camera"], ["sicherheit", "camera"]
+  ];
+  function familyIcon(text) {
+    var t = String(text || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+    for (var i = 0; i < FAMILY_KEYS.length; i++) if (t.indexOf(FAMILY_KEYS[i][0]) !== -1) return FAMILY_ICONS[FAMILY_KEYS[i][1]];
+    return ICON_CHAT;
+  }
+
+  // Feedback thumbs (lucide-style outline). Colour comes from CSS (the action
+  // colour), and CSS fills them when selected — so the resting border always
+  // matches the filled/selected colour. Kept in sync with the React widget.
+  var THUMB_UP_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M7 10v12"/>' +
+    '<path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+  var THUMB_DOWN_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M17 14V2"/>' +
+    '<path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>';
+
+  // Metzler 'M' mark as an inline SVG (LOGO/VectorLogo.svg): 0.5 KB instead of
+  // the 20 KB PNG it replaced (which was 45 % of the whole widget payload).
+  var LOGO_IMG = "data:image/svg+xml;utf8,%3Csvg width='83' height='83' viewBox='0 0 83 83' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M80.18 0H2.58C1.16 0 0 1.16 0 2.58V80.18C0 81.6 1.16 82.76 2.58 82.76H80.18C81.6 82.76 82.76 81.6 82.76 80.18V2.58C82.76 1.16 81.6 0 80.18 0ZM31.52 15.63L40.07 30.44L35.77 37.88L22.93 15.63H31.52ZM31.56 48.76L21.03 30.51V69.08H13.59V15.63H21.03L35.86 41.32L55.65 7.03H64.24L35.85 56.21L31.55 48.77L31.56 48.76ZM68.77 69.08H61.33V30.52L46.51 56.18H37.92L61.32 15.64H68.76V69.09L68.77 69.08Z' fill='%23D32B25'/%3E%3C/svg%3E";
+
+  // ---- mount (GTM-safe: document.body may not exist yet) --------------------
+  var root, wrap, focusInputNext = false;
+
+  function mount() {
+    var host = document.createElement("div");
+    // An explicit block box with a stable id: with `all: initial` inside the
+    // shadow root the bare host computed to display:inline, which made it a
+    // stray zero-size child on shops whose <body> is a flex/grid container.
+    host.id = "productchat-root";
+    host.style.cssText = "display:block;position:static;width:0;height:0;";
+    document.body.appendChild(host);
+    root = host.attachShadow({ mode: "open" });
+    var styleEl = document.createElement("style"); styleEl.textContent = CSS; root.appendChild(styleEl);
+    launchEl = document.createElement("button");
+    launchEl.className = "launch out"; launchEl.id = "pc-open";
+    launchEl.setAttribute("aria-label", T.open); launchEl.title = T.launcher;
+    launchEl.innerHTML = ICON_CHAT;
+    launchEl.onclick = function () {
+      state.open = true; state.justOpened = true; focusInputNext = true;
+      render();
+      // Fade the launcher only once the panel has painted its first frame:
+      // on a slow machine the panel's first paint can lag the click, and a
+      // launcher that vanishes into nothing reads as a stutter.
+      requestAnimationFrame(function () { requestAnimationFrame(hideLauncher); });
+      // Defer the async loads so their re-render doesn't rebuild the panel
+      // mid-entrance and cut the open animation short.
+      setTimeout(function () {
+        if (!state.open) return;
+        if (!state.suggestions.length) loadSuggestions();
+        if (!state.topics.length) loadTopics();
+        // On a product page, open already grounded on that product.
+        if (state.productId && !state.messages.length) introOnProduct();
+      }, 360);
+    };
+    root.appendChild(launchEl);   // before the panel layer, so the panel paints above it
+    wrap = document.createElement("div"); root.appendChild(wrap);
+    // Escape closes the open panel (basic keyboard support).
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && state.open) { closePanel(); }
+    });
+    render();
+  }
+
+  function lastUserAssistant() { // history for the backend (snapshot BEFORE push)
+    return state.messages.slice(-8).map(function (m) { return { role: m.role, content: m.text }; });
+  }
+
+  function lastShownProductIds() { // ids of the cards shown in the most recent assistant turn
+    for (var i = state.messages.length - 1; i >= 0; i--) {
+      var m = state.messages[i];
+      if (m.role === "assistant" && m.products && m.products.length) {
+        return m.products.map(function (p) { return p.id; }).filter(Boolean).slice(0, 12);
+      }
+    }
+    return [];
+  }
+
+  function loadSuggestions() {
+    var q = state.category ? "?category=" + encodeURIComponent(state.category) : "";
+    api("/api/suggestions" + q).then(function (d) { state.suggestions = (d && d.suggestions) || []; render(); }).catch(function () {});
+  }
+  // Photo tiles of the core product families for the first screen (real
+  // catalog photography); the question starters are the fallback.
+  function loadTopics() {
+    if (!SHOW_TOPICS) return;
+    api("/api/suggestions/topics").then(function (d) { state.topics = (d && d.topics) || []; render(); }).catch(function () {});
+  }
+
+  function chatBody(message, isRefinement, history) {
+    var b = { message: message, history: history, is_refinement: !!isRefinement };
+    if (state.productId) b.product_id = state.productId;   // launch context (PDP)
+    if (state.category) b.category = state.category;
+    // Cards shown last turn, so "the 3rd one in weiß" resolves to that product.
+    var shown = lastShownProductIds();
+    if (shown.length) b.shown_product_ids = shown;
+    return JSON.stringify(b);
+  }
+
+  function pushAssistant(res) {
+    state.messages.push({ role: "assistant", text: res.answer, products: res.products || [],
+      refine: res.refine_suggestions || [], followUp: res.follow_up_question || "",
+      interactionId: res.interaction_id, feedbackToken: res.feedback_token || null });
+    scrollIntent = "answer";
+  }
+
+  function send(text, isRefinement) {
+    var q = (text || "").trim();
+    if (!q || state.loading) return;
+    // Snapshot the history BEFORE pushing the new message, so the current
+    // question is not duplicated into the prior-turns context.
+    var history = lastUserAssistant();
+    state.messages.push({ role: "user", text: q });
+    state.loading = true; focusInputNext = true; scrollIntent = "bottom"; render();
+    var seq = ++reqSeq;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    inflight = ctrl;
+    api("/api/chat", { method: "POST", body: chatBody(q, isRefinement, history) }, ctrl)
+      .then(function (res) { if (seq === reqSeq) pushAssistant(res); })
+      .catch(function (err) {
+        if (seq !== reqSeq) return;   // superseded by "Neuer Chat" — drop silently
+        state.messages.push({ role: "assistant",
+          text: (err && err.timeout) ? T.errTimeout : (err && err.status === 429) ? T.errRate : T.errGeneric });
+        scrollIntent = "answer";
+      })
+      .then(function () {
+        if (seq !== reqSeq) return;
+        inflight = null; state.loading = false; focusInputNext = true; render();
+      });
+  }
+
+  // When opened on a product page, fetch a grounded opening (no user bubble):
+  // the backend produces an overview of the viewed product + alternatives.
+  function introOnProduct() {
+    state.loading = true; render();
+    var seq = ++reqSeq;
+    var ctrl = window.AbortController ? new AbortController() : null;
+    inflight = ctrl;
+    api("/api/chat", { method: "POST", body: chatBody("", false, []) }, ctrl)
+      .then(function (res) { if (seq === reqSeq) pushAssistant(res); })
+      .catch(function () { if (seq === reqSeq) { state.messages.push({ role: "assistant", text: T.introFallback }); scrollIntent = "answer"; } })
+      .then(function () { if (seq !== reqSeq) return; inflight = null; state.loading = false; render(); });
+  }
+
+  function rate(idx, rating) {
+    var m = state.messages[idx]; if (!m || !m.interactionId || !m.feedbackToken) return;
+    var prev = m.feedback || null;
+    var next = m.feedback === rating ? "none" : rating;
+    m.feedback = next === "none" ? null : next; render();
+    // The token issued with the answer authorises feedback on exactly this interaction.
+    api("/api/chat/feedback", { method: "POST", body: JSON.stringify({ interaction_id: m.interactionId, token: m.feedbackToken, rating: next }) })
+      .catch(function () { m.feedback = prev; render(); });  // revert optimistic UI on failure
+  }
+
+  // Star rating with a gold overlay clipped to rating/5 (supports partial stars).
+  function stars(rating, count) {
+    if (rating == null || isNaN(rating)) return "";
+    var pct = Math.max(0, Math.min(100, (Number(rating) / 5) * 100));
+    return '<div class="rt"><span class="rt-s">★★★★★<i style="width:' + pct.toFixed(0) +
+      '%">★★★★★</i></span>' +
+      (count != null ? '<span class="rc">(' + esc(String(count)) + ')</span>' : "") + "</div>";
+  }
+
+  function productCard(p) {
+    var url = safeUrl(p.url);
+    var img = safeUrl(p.image);
+    // Calm status tag (kit badge--neutral): only the colour label. The
+    // "Beliebt" bestseller pill was removed (user, 2026-12-22) — popularity
+    // already shapes the ORDER of the cards, it needs no badge.
+    var tags = [];
+    if (p.color_note) tags.push(p.color_note);
+    var tagHtml = tags.length
+      ? '<div class="tags">' + tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>"
+      : "";
+    var price = p.price != null
+      ? "<span><b>" + (p.has_variants ? "ab " : "") + esc(fmtPrice(p.price)) + "</b> <small>" + T.tax + "</small></span>"
+      : "<span></span>";
+    var inner =
+      (img ? '<img src="' + esc(img) + '" alt="" width="64" height="64">' : "") +
+      '<div class="ct"><div class="nm">' + esc(p.name) + "</div>" +
+      stars(p.rating, p.review_count) +
+      tagHtml +
+      '<div class="pr">' + price + "</div></div>" +
+      // The whole card is the link; the chevron says so without a text link.
+      (url ? '<span class="chev">' + ICON_CHEVRON + "</span>" : "");
+    return url
+      ? '<a class="card" href="' + esc(url) + '" target="_blank" rel="noopener" title="' + T.view + '">' + inner + "</a>"
+      : '<div class="card">' + inner + "</div>";
+  }
+
+  // Collapse with an exit animation that mirrors the open (panel shrinks back
+  // toward the launcher corner), then swap to the launcher.
+  function closePanel() {
+    var panel = root && root.querySelector && root.querySelector(".panel");
+    if (!panel) { state.open = false; render(); return; }
+    panel.classList.remove("opening");
+    panel.classList.add("closing");
+    showLauncher();              // cross-fade: the launcher comes back under the leaving panel
+    var done = false;
+    var finish = function () { if (done) return; done = true; state.open = false; state.returnFocus = true; render(); };
+    panel.addEventListener("animationend", finish, { once: true });
+    setTimeout(finish, 200);   // fallback if animationend doesn't fire
+  }
+
+  // Start a fresh conversation: clear the turns + any draft, back to the
+  // starter suggestions. Keeps the panel open (no close animation).
+  function resetChat() {
+    // An answer still in flight belongs to the OLD conversation: cancel it and
+    // clear the loading state, or it would land in the fresh chat (and the
+    // input would stay disabled behind a typing indicator).
+    reqSeq++;
+    if (inflight) { try { inflight.abort(); } catch (e) {} inflight = null; }
+    state.loading = false;
+    state.messages = [];
+    renderedCount = 0;
+    startersShown = false;
+    var inp = root && root.getElementById("pc-in");
+    if (inp) inp.value = "";           // clear the draft so render() won't restore it
+    focusInputNext = true;
+    render();                          // clear the conversation instantly, don't wait on the network
+    if (!state.suggestions.length) loadSuggestions();  // refill starters if missing (re-renders on arrival)
+    if (!state.topics.length) loadTopics();
+  }
+
+  function render() {
+    // Preserve the user's draft + focus across full re-renders (async updates
+    // like arriving suggestions must not eat what they're typing).
+    var prevInput = root && root.getElementById && root.getElementById("pc-in");
+    var draft = prevInput ? prevInput.value : "";
+    var hadFocus = prevInput && root.activeElement === prevInput;
+    var prevBody = root && root.getElementById && root.getElementById("pc-body");
+    var prevScroll = prevBody ? prevBody.scrollTop : 0;
+
+    if (!state.open) {
+      wrap.innerHTML = "";
+      startersShown = false;   // next open cascades the starters in again
+      showLauncher();
+      if (state.returnFocus) {   // keyboard users land back on the launcher after closing
+        state.returnFocus = false;
+        try { launchEl.focus(); } catch (e) {}
+      }
+      return;
+    }
+    var newSince = renderedCount;            // rows with index >= this are new → animate
+    var msgs = state.messages.map(function (m, i) {
+      var html = '<div class="row ' + (m.role === "user" ? "u" : "a") + (i >= newSince ? " in" : "") + '"><div>';
+      html += '<div class="bub">' + esc(m.text) + "</div>";
+      if (m.products && m.products.length) html += '<div class="cards">' + m.products.map(productCard).join("") + "</div>";
+      if (m.followUp) html += '<div class="fu">' + esc(m.followUp) + "</div>";
+      if ((m.role === "assistant") && m.interactionId && m.feedbackToken)
+        html += '<div class="fb"><span class="fbl">' + (m.feedback ? T.feedbackThanks : T.feedbackAsk) + "</span>" +
+                '<button data-i="' + i + '" data-r="up" aria-label="' + T.thumbUp + '" title="' + T.thumbUp + '" class="' + (m.feedback === "up" ? "on-up" : "") + '">' + THUMB_UP_SVG + '</button>' +
+                '<button data-i="' + i + '" data-r="down" aria-label="' + T.thumbDown + '" title="' + T.thumbDown + '" class="' + (m.feedback === "down" ? "on-dn" : "") + '">' + THUMB_DOWN_SVG + '</button></div>';
+      return html + "</div></div>";
+    }).join("");
+
+    // First-open state is not a transcript yet, so no fake "someone typed"
+    // bubble: ONE welcome card — a short human line, then the suggested
+    // questions as a grouped list (label + hairline rows + chevrons) inside
+    // the same card, anchored above the composer.
+    // The sentence leads into the list ("… fragen Sie zum Beispiel:") instead of
+    // a caption floating between two hairlines; plain wording while the
+    // starters are still loading.
+    // Photo tiles of the core families carry the first screen (real product
+    // photography = the shop's own material); the text starters are the
+    // fallback while tiles load or when the catalog has no photos.
+    var hasTopics = state.topics.length >= 2;
+    var hasStarters = state.suggestions.length > 0;
+    var welcomeText = state.category
+      ? T.greetingCat + esc(state.category) + (hasTopics || hasStarters ? T.greetingCatLead : T.greetingCatTail)
+      : (hasTopics ? T.greetingTopics : (hasStarters ? T.greetingLead : T.greetingText));
+    var tiles = hasTopics ? '<div class="topics">' + state.topics.slice(0, 4).map(function (t) {
+      var im = safeUrl(t.image);
+      return '<button class="topic" data-c="' + esc(t.query) + '">' +
+        '<span class="im">' + (im ? '<img src="' + esc(im) + '" alt="" loading="lazy">' : "") + "</span>" +
+        '<span class="lb"><span>' + esc(t.label) + "</span>" + ICON_CHEVRON + "</span></button>";
+    }).join("") + "</div>" : "";
+    var empty = state.messages.length ? "" :
+      '<div class="welcome"><h3>' + T.greeting + "</h3><p>" + welcomeText + "</p>" + tiles +
+      (!hasTopics && hasStarters ? '<div class="starters' + (startersShown ? "" : " in") + '">' +
+        state.suggestions.slice(0, 4).map(function (s) {
+          return '<button class="starter" data-c="' + esc(s) + '"><span class="ic">' + familyIcon(s) + "</span><span>" + esc(s) + "</span>" + ICON_CHEVRON + "</button>";
+        }).join("") + "</div>" : "") + "</div>";
+    var loading = state.loading ? '<div class="typing' + (typingShown ? "" : " in") + '"><i></i><i></i><i></i></div>' : "";
+    typingShown = state.loading;
+    startersShown = !state.messages.length && !hasTopics && hasStarters;
+    var chipsNew = state.messages.length > renderedCount;   // chips belong to a new answer
+    renderedCount = state.messages.length;
+
+    var lastA = null;
+    for (var k = state.messages.length - 1; k >= 0; k--) if (state.messages[k].role === "assistant") { lastA = state.messages[k]; break; }
+    // Refine chips only once a conversation is underway (starters live in the body).
+    var chipList = state.messages.length ? (state.loading ? [] : (lastA && lastA.refine) || []) : [];
+    // The backend already caps the row (6 with a colour palette, else 4); cutting
+    // lower here silently dropped the LAST chip — usually the "Unter X €" split.
+    var chips = chipList.slice(0, 6).map(function (s) { return '<button class="chip" data-c="' + esc(s) + '">' + esc(s) + "</button>"; }).join("");
+
+    // First-open: the panel is as tall as its content (no dead paper above or
+    // below the welcome card); from the first message on it takes the full
+    // conversation height, so the layout stays put while answers arrive.
+    var openCls = (state.justOpened ? " opening" : "") + (state.messages.length ? "" : " pc-fresh");
+    state.justOpened = false;
+    // For the FLIP height transition below. offsetHeight, not the client
+    // rect: the rect is scaled while the open/close animation runs, and a
+    // running height transition reports its current (mid-glide) value here.
+    var prevPanel = root.querySelector(".panel");
+    var prevH = prevPanel ? prevPanel.offsetHeight : 0;
+    wrap.innerHTML =
+      '<div class="panel' + openCls + '" role="dialog" aria-modal="true" aria-label="' + T.title + '"><div class="hd">' +
+      '<img class="mk" src="' + LOGO_IMG + '" alt="" width="24" height="24">' +
+      '<div class="tt"><b>' + T.title + "</b><small>" +
+      (state.category ? T.browsing + esc(state.category) : T.subtitle) + "</small></div>" +
+      (state.messages.length ? '<button id="pc-reset" aria-label="' + T.newChat + '" title="' + T.newChat + '">' + ICON_RESET + "</button>" : "") +
+      '<button id="pc-close" aria-label="' + T.close + '" title="' + T.close + '">' + ICON_CLOSE + "</button></div>" +
+      '<div class="body' + (state.messages.length ? "" : " pc-empty") + '" id="pc-body" aria-live="polite">' + empty + msgs + loading + "</div>" +
+      '<div class="foot">' + (chips ? '<div class="chips' + (chipsNew ? " in" : "") + '">' + chips + "</div>" : "") +
+      '<form class="inp" id="pc-form"><div class="field"><input id="pc-in" type="search" placeholder="' + T.placeholder + '" ' + (state.loading ? "disabled" : "") + ">" +
+      '<button type="submit" aria-label="' + T.send + '" title="' + T.send + '" ' + (state.loading ? "disabled" : "") + ">" + ICON_SEND + "</button></div></form>" +
+      '<div class="legal">' + T.caveat + (safeUrl(PRIVACY_URL) ? ' · <a href="' + esc(safeUrl(PRIVACY_URL)) + '" target="_blank" rel="noopener">' + T.privacy + "</a>" : "") + "</div>" +
+      "</div></div>";
+
+    root.getElementById("pc-close").onclick = function () { closePanel(); };
+    var pcReset = root.getElementById("pc-reset");
+    if (pcReset) pcReset.onclick = function () { resetChat(); };
+    root.getElementById("pc-form").onsubmit = function (e) { e.preventDefault(); var inp = root.getElementById("pc-in"); send(inp.value); };
+    Array.prototype.forEach.call(root.querySelectorAll(".chip, .starter, .topic"), function (b) {
+      b.onclick = function () { send(b.getAttribute("data-c"), state.messages.length > 0); };
+    });
+    Array.prototype.forEach.call(root.querySelectorAll(".fb button"), function (b) {
+      b.onclick = function () { rate(parseInt(b.getAttribute("data-i"), 10), b.getAttribute("data-r")); };
+    });
+    // Hide broken product images without inline handlers (CSP-safe).
+    Array.prototype.forEach.call(root.querySelectorAll(".card img"), function (im) {
+      im.addEventListener("error", function () { im.style.display = "none"; });
+    });
+    // Scroll: an answer is read top-down, so bring the START of the newest
+    // assistant turn (answer sentence + card 1) into view — scrolling to the
+    // bottom showed only the last card and the chips. While waiting, follow the
+    // shopper's own bubble to the bottom; any other re-render (starter chips
+    // arriving, a thumbs click) keeps the position instead of jumping.
+    var body = root.getElementById("pc-body");
+    if (body) {
+      var target;
+      if (scrollIntent === "answer") {
+        var rows = body.querySelectorAll(".row.a");
+        var last = rows.length ? rows[rows.length - 1] : null;
+        target = last
+          ? Math.max(0, last.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 6)
+          : body.scrollHeight;
+      } else if (scrollIntent === "bottom" || !prevBody) {
+        target = body.scrollHeight;           // sending, or the panel was just (re)opened
+      } else {
+        target = prevScroll;
+      }
+      // A deliberate move (new message / answer) glides; a restore is instant.
+      if (scrollIntent && prevBody && !reducedMotion() && body.scrollTo) body.scrollTo({ top: target, behavior: "smooth" });
+      else body.scrollTop = target;
+      scrollIntent = null;
+    }
+    // FLIP: whenever a re-render changes the panel's height — the starter
+    // questions arriving after the first open, the compact first-open panel
+    // growing to the full conversation height on the first message, back on
+    // "Neuer Chat" — glide instead of snapping (desktop only; on phones the
+    // panel is the whole screen). A re-render that lands while a glide is
+    // still running continues from the current height.
+    var panel = root.querySelector(".panel");
+    if (panel && prevPanel && window.innerWidth > 600 && !reducedMotion()) {
+      var newH = panel.offsetHeight;
+      if (Math.abs(newH - prevH) > 1) {
+        panel.style.height = prevH + "px";
+        panel.getBoundingClientRect();        // flush, so the transition has a start value
+        panel.classList.add("pc-resize");
+        panel.style.height = newH + "px";
+        var settle = function () {
+          panel.classList.remove("pc-resize"); panel.style.height = "";
+          panel.removeEventListener("transitionend", settle);
+        };
+        panel.addEventListener("transitionend", settle);
+        setTimeout(settle, 380);              // fallback if transitionend doesn't fire
+      }
+    }
+    var input = root.getElementById("pc-in");
+    if (input && !state.loading) {
+      if (draft) input.value = draft;                        // restore the draft
+      if (focusInputNext || hadFocus) { input.focus(); focusInputNext = false; }
+    }
+  }
+
+  if (document.body) mount();
+  else document.addEventListener("DOMContentLoaded", mount);
+})();
+
+</script>
+</body>
+</html>
