@@ -1291,8 +1291,21 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
     intercom: icon('<rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="9" r="2.5"/><path d="M9.5 15.5h5M9.5 18h5"/>'),
     house:    icon('<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>'),
     lamp:     icon('<path d="M9 18h6M10 21h4"/><path d="M8.5 14.5a5.5 5.5 0 1 1 7 0c-.8.7-1.2 1.4-1.3 2.5h-4.4c-.1-1.1-.5-1.8-1.3-2.5z"/>'),
-    camera:   icon('<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/>')
+    camera:   icon('<rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3z"/>'),
+    // intent marks: what the question is ABOUT when every row is the same family (category page)
+    phone:    icon('<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>'),
+    cable:    icon('<path d="M9 7V3M15 7V3"/><path d="M6 7h12v3a6 6 0 0 1-12 0z"/><path d="M12 16v5"/>'),
+    set:      icon('<rect x="3" y="5" width="8" height="14" rx="1.5"/><rect x="13" y="8" width="8" height="11" rx="1.5"/><circle cx="7" cy="9.5" r="1.5"/><path d="M15.5 12h3M15.5 15h3"/>'),
+    building: icon('<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M10 21v-3h4v3"/>')
   };
+  // Checked BEFORE the family words: on a category page every question is the
+  // same family, so the icon must say what the question is about instead.
+  var INTENT_KEYS = [
+    ["einfamilien", "house"], ["zuhause", "house"], ["mehrfamilien", "building"], ["wohnung", "building"],
+    ["smartphone", "phone"], ["handy", "phone"], [" app", "phone"], ["app-", "phone"],
+    ["2-draht", "cable"], ["-bus", "cable"], [" bus", "cable"], ["ip-anlage", "cable"], ["kabel", "cable"], ["verkabel", "cable"],
+    [" set", "set"], ["innenstation", "set"], ["kamera", "camera"], ["gesichtserkenn", "camera"]
+  ];
   var FAMILY_KEYS = [
     ["klingel", "bell"], ["briefkast", "mailbox"], ["postkast", "mailbox"], ["paketbox", "parcel"],
     ["paketkast", "parcel"], ["sprechanlage", "intercom"], ["gegensprech", "intercom"],
@@ -1305,6 +1318,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
   var ICON_ASK = icon('<path d="M3.5 6.5a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v7.5a3 3 0 0 1-3 3H10l-4 3.3V17h.5a3 3 0 0 1-3-3z"/><path d="M10 8.5a2 2 0 1 1 2.86 1.8c-.65.35-.86.75-.86 1.4"/><circle cx="12" cy="14" r=".85" fill="currentColor" stroke="none"/>');
   function familyIcon(text) {
     var t = String(text || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+    for (var k = 0; k < INTENT_KEYS.length; k++) if (t.indexOf(INTENT_KEYS[k][0]) !== -1) return FAMILY_ICONS[INTENT_KEYS[k][1]];
     for (var i = 0; i < FAMILY_KEYS.length; i++) if (t.indexOf(FAMILY_KEYS[i][0]) !== -1) return FAMILY_ICONS[FAMILY_KEYS[i][1]];
     return ICON_ASK;
   }
