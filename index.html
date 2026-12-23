@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<!-- build 43ff7bb 2026-12-23T14:13Z -->
+<!-- build 43ff7bb-dirty 2026-12-23T14:21Z -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Türsprechanlagen online kaufen | Video & Audio — Metzler</title>
@@ -1111,7 +1111,11 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
   //            shopper bubble teal-100 #E6EEEE, assistant bubble paper, real curved tails (as
   //            the Juna chat); teal-50 #F2F6F6 for hover fills · hairline
   //            rgba(26,23,27,.1) · depth only on the sheet itself (kit modal shadow)
-  //  accent    teal #015253 only where something can be done: send, hover, links
+  //  accent    teal #015253 on brand controls, links, selections and the hover chevron.
+  //            Hover is ONE vocabulary: card-like surfaces (rows, product cards, tiles)
+  //            = light-teal border #9FC9C5 + kit shadow-hover + teal chevron nudge;
+  //            pills (chips, thumbs) = light-teal border + teal-50 #F2F6F6 fill; text
+  //            stays ink everywhere
   //  type      14/1.5 body · 15/700 titles · 20/700 welcome · 12 meta; ink #1A171B,
   //            text #2E2E36, muted #6A6A6A, faint #A1A1A1 — never under 12 px
   //  grid      4 px; 20 px sheet inset, 16 px between turns, 8 px inside a group
@@ -1188,7 +1192,6 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
   .cards{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }\
   .card{ display:flex; align-items:center; gap:14px; padding:12px 14px 12px 12px; background:#fff; border:1px solid rgba(26,23,27,.1); border-radius:10px; text-decoration:none; color:inherit; transition:border-color .15s ease, box-shadow .15s ease; }\
   a.card:hover, a.card:focus-visible{ border-color:#9FC9C5; box-shadow:0 .25rem 1.25rem rgba(0,0,0,.10); outline:none; }\
-  a.card:hover .nm, a.card:focus-visible .nm{ color:#015253; }\
   .card .nm{ transition:color .15s ease; }\
   .card .chev{ width:16px; height:16px; flex:none; color:#BFBFC2; transition:color .15s ease, transform .18s cubic-bezier(.2,.8,.2,1); }\
   .card .chev svg{ width:16px; height:16px; display:block; }\
@@ -1211,7 +1214,7 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
   .fb button{ width:30px; height:28px; border:0; background:none; cursor:pointer; padding:0; display:flex; align-items:center; justify-content:center; color:#A1A1A1; transition:color .15s ease, background .15s ease; }\
   .fb button:first-of-type{ margin-left:2px; border-radius:14px 4px 4px 14px; } .fb button:last-of-type{ border-radius:4px 14px 14px 4px; }\
   .fb button svg{ width:15px; height:15px; display:block; fill:none; }\
-  .fb button:hover, .fb button:focus-visible{ color:#015253; background:#F5F6FA; outline:none; }\
+  .fb button:hover, .fb button:focus-visible{ color:#2E2E36; background:#F2F6F6; outline:none; }\
   .fb button.on-up, .fb button.on-dn{ color:#015253; background:#E3F2F0; } .fb button.on-up svg, .fb button.on-dn svg{ fill:currentColor; }\
   .welcome{ padding:4px 0 0; }\
   .welcome h3{ margin:0 0 6px; font-size:20px; font-weight:700; line-height:1.3; letter-spacing:-.01em; color:#1A171B; }\
@@ -1226,18 +1229,18 @@ document.addEventListener('click', function (e) { var a = e.target.closest && e.
   .topic:hover .lb svg, .topic:focus-visible .lb svg{ color:#015253; transform:translateX(2px); }\
   .topic:hover img, .topic:focus-visible img{ transform:scale(1.04); }\
   .starters{ display:flex; flex-direction:column; gap:8px; margin-top:20px; }\
-  .starter{ display:flex; align-items:center; gap:12px; width:100%; padding:10px 14px 10px 10px; border:1px solid rgba(26,23,27,.1); border-radius:10px; background:#fff; text-align:left; font-size:14px; font-weight:500; line-height:1.4; color:#2E2E36; cursor:pointer; transition:background .15s ease, border-color .15s ease, color .15s ease; }\
+  .starter{ display:flex; align-items:center; gap:12px; width:100%; padding:10px 14px 10px 10px; border:1px solid rgba(26,23,27,.1); border-radius:10px; background:#fff; text-align:left; font-size:14px; font-weight:500; line-height:1.4; color:#2E2E36; cursor:pointer; transition:background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease; }\
   .starter .ic{ width:40px; height:40px; border-radius:8px; background:#F5F6FA; color:#015253; display:flex; align-items:center; justify-content:center; flex:none; transition:background .15s ease; }\
   .starter .ic svg{ width:20px; height:20px; display:block; margin:0; color:#015253; transform:none; }\
   .starter > svg{ width:16px; height:16px; flex:none; margin-left:auto; color:#BFBFC2; transition:color .15s ease, transform .18s cubic-bezier(.2,.8,.2,1); }\
-  .starter:hover, .starter:focus-visible{ background:#fff; border-color:#9FC9C5; color:#1A171B; outline:none; }\
+  .starter:hover, .starter:focus-visible{ background:#fff; border-color:#9FC9C5; color:#1A171B; box-shadow:0 .25rem 1.25rem rgba(0,0,0,.10); outline:none; }\
   .starter:hover .ic, .starter:focus-visible .ic{ background:#F2F6F6; }\
   .starter:hover > svg, .starter:focus-visible > svg{ color:#015253; transform:translateX(2px); }\
   .starter:active{ background:#F2F6F6; color:#015253; }\
   .foot{ border-top:1px solid rgba(26,23,27,.08); background:#F5F6FA; flex:none; }\
   .chips{ display:flex; flex-wrap:wrap; gap:8px; padding:12px 20px 0; }\
   .chip{ font-size:13px; line-height:1.4; padding:7px 12px; background:#fff; border:1px solid rgba(26,23,27,.14); border-radius:624.94rem; cursor:pointer; color:#2E2E36; font-weight:500; text-align:left; transition:border-color .15s ease, color .15s ease, background .15s ease; }\
-  .chip:hover, .chip:focus-visible{ border-color:#015253; color:#015253; background:#F2F6F6; outline:none; }\
+  .chip:hover, .chip:focus-visible{ border-color:#9FC9C5; color:#2E2E36; background:#F2F6F6; outline:none; }\
   .chip:active{ background:#015253; border-color:#015253; color:#fff; }\
   .inp{ padding:12px 20px 0; }\
   .inp .field{ position:relative; }\
